@@ -1,0 +1,12 @@
+runtime:
+  name: go@1.25
+  health_path: /healthz
+  readiness_timeout_seconds: 120
+type: api
+scaffold_cmd: cp -rn /app/. /workspace/ && rm -f /workspace/adios.yaml
+dependency_cmd: go mod download
+build_cmd: go build -o app .
+start_cmd: ./app
+port: 8080
+env:
+  PORT: "8080"
